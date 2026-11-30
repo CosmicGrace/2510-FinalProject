@@ -15,7 +15,8 @@
 ## Starting the Program
 
 - Make sure curl is installed (run curl --version)
-- **Run Command:** sudo ./main.sh
+- **Password File Run Command:** ./make_passwords.sh
+- **Main Run Command:** sudo ./main.sh
 - Upon starting, the program checks for a licensing file, which allows the program to proceed on schedule if present
 - If the licensing file is missing, the user will be prompted for a key
 
