@@ -54,11 +54,7 @@
     Last Name: "Smith"
     Username: **john.smith**
 
-- Passwords will be generated in the following format: **firstnamelastnameHALBERD**
-- **Example:**
-    First Name: "John"
-    Last Name: "Smith"
-    Password: **johnsmithHALBERD**
+- Passwords will be a randomly generated string of 12 characters and sent out to users when accounts are created for extra security.
 
 
 ## Automated User Creation
@@ -113,4 +109,18 @@
     - If the file doesn't exist, the program prompts the user for a key to move any further.
 
 - The 16-digit key obfuscation will be handled by AI
-        
+
+
+## CI/CD
+
+- **Purpose**
+    The purpose for the team's CI/CD approach to the project is to gradually make changes to the overall structure and content of the work and present it in a way that both functions the way it should and doesn't destroy any previously completed work.
+
+- **Phase 1:** Initial Pitch
+    - A presentation was given to showcase the plans for the project and how the team would execute each task. A schedule was provided to act as a reference to the group's time management, as well as best/worst case scenarios if something had happened during development.
+
+- **Phase 2:** Code and Manual Delivery
+    - The source code and user manual for the project was presented in order to show how the team built on the structure of the first phase and executed the plan as stated. The code exhibited a clear purpose and functionality and the manual added guidance for unfamiliar users.
+
+- **Phase 3:** CI/CD
+    - A final presentation will be given to summarize the process of developing the project. The code will be updated to fit the requirements if the current phase, as well as the manual for additional user guidance. The team will also present lessons learned and improvements to be made for success in future projects.
