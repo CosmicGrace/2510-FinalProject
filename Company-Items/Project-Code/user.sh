@@ -18,7 +18,7 @@
 #       1 = failed
 #       2 = already existed
 
-readonly PASSWORD_PHRASE="HALBERD"
+
 readonly MAX_USERNAME_BYTES=32 # Linux limit (bytes, not characters)
 readonly MIN_NORMAL_UID=1000
 readonly MAX_NORMAL_UID=59999
@@ -72,7 +72,7 @@ create_user() {
     fi
 
     username="${first}.${last}"
-    password="${first}${last}${PASSWORD_PHRASE}"
+
 
     # We do our own checks, because we ask useradd to skip its strict ones.
     if [[ $username == -* ]]; then
@@ -106,15 +106,30 @@ create_user() {
 
     
 
-    # Password goes in through a pipe (printf is a Bash builtin), so it never
-    # appears on a command line where `ps` could show it to other users.
-    if ! printf '%s:%s\n' "$username" "$password" | chpasswd; then
-        echo "  [failed]  could not set password for $username" >&2
-        return 1
+    # Passwords go in through a pipe (printf is a Bash builtin), so they never
+    # appear on a command line where `ps` could show them to other users.
+    local hash password
+    if hash=$(lookup_password_hash "$username"); then
+        # Pre-generated password: only its HASH lives in the code. chpasswd -e
+        # stores the hash as-is, and Linux checks the real password at login.
+        if ! printf '%s:%s\n' "$username" "$hash" | chpasswd -e; then
+            echo "  [failed]  could not set password for $username" >&2
+            return 1
+        fi
+    else
+        # No pre-generated password (e.g. added by hand): make a random
+        # 12-character one and add it to the credentials list (/root/halberd_new_credentials.txt).
+        password=$(generate_password)
+        if ! printf '%s:%s\n' "$username" "$password" | chpasswd; then
+            echo "  [failed]  could not set password for $username" >&2
+            return 1
+        fi
+        record_credential "$username" "$password"
     fi
 
     echo "  [created] $username   ($real_name)"
     return 0
+
 }
 
 # Build the username for a person WITHOUT creating anything.
