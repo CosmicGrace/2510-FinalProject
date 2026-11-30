@@ -26,6 +26,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 source "${SCRIPT_DIR}/license.sh"
 source "${SCRIPT_DIR}/scraper.sh"
+source "${SCRIPT_DIR}/credentials.sh"
 source "${SCRIPT_DIR}/user.sh"
 
 
@@ -128,6 +129,13 @@ action_remove_user() {
 main() {
     require_root
     license_enforce || exit 1       # no valid license -> get blicked no runnign code for you
+
+    if ! declare -F _password_hash_table &>/dev/null || [[ -z $(_password_hash_table) ]]; then
+        echo "WARNING: password_hashes.sh is missing or empty (it must sit next to main.sh)." >&2
+        echo "         New accounts would get random passwords that do NOT match" >&2
+        echo "         the list you sent out." >&2
+        confirm "Continue anyway?" || exit 1
+    fi
 
     local choice
     while true; do
